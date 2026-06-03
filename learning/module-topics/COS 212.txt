@@ -1,0 +1,509 @@
+COS 212 
+
+1. Graph Basics (chapter9_part1_graph_basics)
+Graph Terminology
+Vertices, edges, degree (undirected), directed edges (digraph), multigraph, pseudograph (loops), weighted graphs.
+
+Graph Representations
+Adjacency list vs. adjacency matrix.
+
+Paths in Graphs
+Simple path, circuit, cycle.
+
+Complete Graph
+Formula for number of edges: |V|(|V|–1)/2.
+
+Graph vs. Tree
+Trees are acyclic graphs; graphs may have cycles requiring visited tracking to avoid infinite recursion.
+
+Graph Traversals
+
+Depth‑First Search (DFS): recursive, uses stack implicitly, backtracks when no unvisited neighbors.
+
+Breadth‑First Search (BFS): iterative, uses a queue.
+
+Handling Disconnected Graphs
+Outer loop ensures all vertices are visited even if graph is not fully connected.
+
+2. Unweighted Shortest Path (chapter9_unweighted_shortest_path)
+Shortest Path Problem
+Given graph G and vertices s, t, find path from s to t with minimum total cost.
+
+Unweighted Graphs
+All edges have equal weight (or weight=1); shortest path = fewest number of edges.
+
+Naive Unweighted Shortest Path Algorithm
+Assign path lengths to neighbors iteratively; move to next node only after all neighbors considered.
+
+Relationship to BFS
+BFS naturally finds shortest path in unweighted graphs because it explores vertices in order of increasing distance from source.
+
+Early Termination
+If target t is known, stop search when t is found (only valid for unweighted graphs; weighted graphs require considering all possibilities).
+
+Limitation for Weighted Graphs
+BFS does not work when edges have different weights – future edges might be cheaper.
+
+3. Topological Sort (chapter9_topological_sort)
+Definition
+Linear ordering of vertices in a directed graph such that for every directed edge u→v, u comes before v.
+
+Applicability
+Only works on Directed Acyclic Graphs (DAGs) – no circular dependencies.
+
+Recursive Topological Sort
+
+Uses DFS to find “sinks” (vertices with no outgoing edges).
+
+Assigns topological numbers in reverse postorder.
+
+Detects cycles if a visited but unnumbered successor is found.
+
+Iterative (Kahn-like) Topological Sort
+
+Uses a queue and indegree counts.
+
+Starts with vertices having indegree 0.
+
+Removes them, decreases indegree of neighbors, and repeats.
+
+If not all vertices are processed, a cycle exists.
+
+Comparison of Outputs
+Recursive vs. iterative produce different valid topological orderings (DFS order vs. breadth‑first order).
+
+Application Example
+Software package installation with dependencies.
+
+
+
+4. Weighted Shortest Paths (chapter9_part4_Weighted_Shortest_Path)
+Weighted Shortest Path Problem
+Finding the path with minimum total edge weight between two vertices in a weighted graph.
+
+Dijkstra’s Algorithm
+
+Invented by Edsger W. Dijkstra (1956).
+
+Maintains distance from start, predecessor, and “known” (visited) flag for each vertex.
+
+Greedy: always picks the unknown vertex with smallest distance.
+
+Works only with non‑negative edge weights.
+
+Complexity: O(|E| log |V|) using a min‑heap.
+
+Produces a shortest‑path tree from the source.
+
+Limitation of Dijkstra (Negative Weights)
+Dijkstra fails if negative edge weights exist – can give incorrect distances.
+
+Label Correcting Algorithm (Bellman‑Ford style)
+
+Uses a queue (or list) of vertices to be checked.
+
+Allows updates to vertices even after they have been visited.
+
+Works with negative weights (but not with negative cycles).
+
+Complexity: O(|E|·|V|) in worst case.
+
+All‑Pairs Shortest Paths – Floyd‑Warshall Algorithm
+
+Finds shortest paths between every pair of vertices.
+
+Dynamic programming: iteratively considers each vertex as an intermediate point.
+
+Maintains a distance matrix and a path matrix (for reconstruction).
+
+Works with negative weights but not with negative cycles.
+
+Complexity: O(|V|³).
+
+5. Disjoint Sets and Union‑Find (chapter8_disjoint_sets_and_union_find)
+Disjoint Set ADT
+
+Collection of sets where each element belongs to exactly one set.
+
+Supports only union (merge two sets) and find (identify the set of an element).
+
+Used to represent equivalence relations (symmetric, transitive).
+
+Array‑Based Forest Representation
+
+Each array index represents an element.
+
+Value = parent index (positive) or negative root with size information.
+
+Find Operation
+
+Follow parent pointers until a negative value (root) is found.
+
+Returns the root representing the set.
+
+Union Operation
+
+Simple union: make one root point to the other – can create tall, inefficient trees.
+
+Union‑by‑size (smart union): attach smaller tree under larger tree; store size as negative value at root.
+
+Guarantees tree depth ≤ log₂(N).
+
+Path Compression
+
+During find, make every visited node point directly to the root.
+
+Flattens the tree, greatly speeding up future operations.
+
+Works with both simple union and union‑by‑size.
+
+Applications
+
+Generating mazes.
+
+Cycle detection in undirected graphs:
+
+Treat vertices as elements; for each edge, union its endpoints.
+
+If two endpoints are already in the same set before union, a cycle exists.
+
+(Note: this works for undirected graphs; the slide’s question “Why does this not work for undirected graphs?” appears to be a typo – it does work for undirected graphs.)
+
+Complexity
+With union‑by‑size and path compression, the amortised time per operation is nearly constant (inverse Ackermann).
+
+6. Minimum Spanning Trees (chapter9_min_spanning_trees.pdf)
+Spanning Tree
+
+Connected, acyclic subgraph that includes all vertices of a graph (|E| = |V| – 1).
+
+Obtained from DFS (or BFS) traversal.
+
+In unweighted graphs, all spanning trees are equivalent; in weighted graphs, total cost varies.
+
+Minimum Spanning Tree (MST)
+
+Spanning tree that minimizes the sum of edge weights.
+
+Applications: network design (e.g., laying fibre, connecting all nodes with minimum cable length).
+
+Difference from shortest path: MST connects all vertices cheaply; shortest path focuses on a single source‑destination pair.
+
+Prim’s Algorithm
+
+Vertex‑based greedy algorithm.
+
+Grows a tree from a start vertex, always adding the cheapest edge connecting the tree to an outside vertex.
+
+Works similarly to Dijkstra’s shortest path algorithm but updates based on edge weight (not accumulated distance).
+
+Complexity depends on priority queue implementation.
+
+Kruskal’s Algorithm
+
+Edge‑based greedy algorithm.
+
+Sorts edges by weight (or uses a heap) and adds edges in increasing order if they do not form a cycle.
+
+Cycle detection using Union‑Find (Disjoint Sets).
+
+Continues until the tree has |V| – 1 edges.
+
+Sorting edges can be expensive; heap improves performance.
+
+7. Connectivity in Undirected Graphs – Biconnectivity (chapter9_biconnectivity.pdf)
+Graph Connectivity
+
+A graph is connected if a path exists between any two vertices.
+
+n‑connected: at least n vertex‑disjoint paths between any two vertices.
+
+Biconnected (2‑connected): at least two vertex‑disjoint paths between any two vertices; no articulation point.
+
+Articulation Points (Cut Vertices)
+
+A vertex whose removal increases the number of connected components.
+
+Acts as a “breaking point” – failure disconnects the graph.
+
+Important for network reliability, routing, and structural analysis.
+
+Blocks
+
+Maximal biconnected subgraphs of a graph.
+
+Finding Articulation Points using DFS
+
+Assign each vertex a DFS number (num) and the lowest reachable ancestor (low).
+
+Rule for non‑root vertex: v is an articulation point if there exists a child u such that low(u) >= num(v).
+
+For the root of the DFS tree: root is an articulation point if it has two or more children (because no back‑edge connects its subtrees).
+
+Back edges are used to update low(v) = min(low(v), num(u)) where u is a visited neighbour not the parent.
+
+8. Connectivity in Directed Graphs (chapter9_connectivity_directed_graphs.pdf)
+Weak vs. Strong Connectivity
+
+Weakly connected: the underlying undirected graph (ignoring edge directions) is connected.
+
+Strongly connected: for every pair of vertices u, v, there is a directed path from u to v and from v to u.
+
+Strong connectivity implies a directed cycle that can reach every vertex.
+
+Strongly Connected Components (SCCs)
+
+Maximal subsets of vertices where every pair is mutually reachable (strongly connected).
+
+Even if a digraph is not strongly connected, it can be partitioned into SCCs.
+
+Meta‑graph (Condensation Graph)
+
+Each SCC becomes a node; edges between SCCs reflect original edges.
+
+The meta‑graph is always directed and acyclic (DAG).
+
+Allows topological sorting and summarises reachability information.
+
+Tarjan’s Algorithm for SCCs
+
+Uses DFS with num and low labels (similar to articulation point search).
+
+Maintains a stack of vertices in the current DFS path.
+
+When low(v) == num(v), v is the root of an SCC – pop the stack until v to output the component.
+
+Works in O(|V|+|E|).
+
+
+9. Greedy Algorithms: Huffman Coding (chapter10_part1_Huffman.pdf)
+Greedy Algorithms
+
+Make locally optimal choices at each phase without considering future consequences.
+
+Hope that local optimum equals global optimum (e.g., Dijkstra, Prim, Kruskal).
+
+Acceptable when approximate solutions are fine or when optimality holds.
+
+Data Compression Motivation
+
+Reduce storage space by “squeezing out” redundant information that can be restored later.
+
+Maximise information per bit.
+
+Information & Entropy
+
+Information = meaning associated with data.
+
+Minimum bits needed: if N symbols equally likely, at least ⌈log₂N⌉ bits.
+
+Shannon entropy 
+H
+(
+S
+)
+=
+−
+∑
+p
+i
+log
+⁡
+2
+p
+i
+H(S)=−∑p 
+i
+​
+ log 
+2
+​
+ p 
+i
+​
+  = minimal average bits per symbol.
+
+Properties of Optimal Prefix Codes
+
+Each code represents exactly one symbol.
+Prefix property: no code is a prefix of another (enables unambiguous decoding).
+Higher probability symbols get shorter codes.
+All short codes are used (either as standalone codes or prefixes).
+Huffman Coding Algorithm
+
+Build a binary tree bottom‑up:
+
+Start with a leaf for each symbol, weighted by its probability.
+
+Repeatedly merge the two lowest‑probability trees, sum their probabilities.
+
+Assign ‘0’ to left branches, ‘1’ to right branches.
+
+Code for a symbol = path from root to leaf.
+
+Produces an optimal prefix code (average length within one bit of entropy).
+
+Huffman tree may not be unique (ties broken arbitrarily).
+
+Tree must be sent with compressed data for decoding.
+
+10. Dynamic Programming (chapter10_part2_Dynamic_Prog.pdf)
+Dynamic Programming (DP) Concept
+
+Used for optimisation and recurrence relation problems.
+
+Steps:
+
+Break problem into overlapping subproblems.
+Store (memoise) subproblem solutions to avoid recomputation.
+Combine solutions bottom‑up or top‑down.
+Motivation: Excessive Recursion
+
+Recursion can be slow, wastes stack space, and may cause stack overflow.
+
+DP replaces recursion with iterative table‑filling.
+
+Fibonacci Example
+
+Recurrence: 
+F
+(
+n
+)
+=
+F
+(
+n
+−
+1
+)
++
+F
+(
+n
+−
+2
+)
+F(n)=F(n−1)+F(n−2), base 
+F
+(
+0
+)
+=
+F
+(
+1
+)
+=
+1
+F(0)=F(1)=1.
+
+Naive recursion is exponential and non‑tail‑recursive.
+
+DP iterative solution: use two temporary variables (space O(1)) or a table; runs in O(n).
+
+General Recurrence Example
+
+Given 
+C
+(
+0
+)
+=
+1
+C(0)=1 and 
+C
+(
+n
+)
+=
+2
+n
+∑
+i
+=
+0
+n
+−
+1
+C
+(
+i
+)
++
+n
+C(n)= 
+n
+2
+​
+ ∑ 
+i=0
+n−1
+​
+ C(i)+n for n>0.
+
+Recursive solution recomputes many sums.
+
+DP iterative solution: maintain array c[] and a running sum to reduce inner loop from O(n²) to O(n).
+
+11. Randomized Algorithms: Skip Lists (chapter10_part3_Random.pdf)
+Randomized Algorithms
+
+Decisions based on random numbers during execution.
+
+Running time depends on input and random choices (no bad inputs, only bad random numbers).
+
+Examples: universal hashing, quicksort with random pivot.
+
+Problem with Ordinary Linked Lists
+
+Search is O(n) – sequential, no random access.
+
+Skip List Structure
+
+Ordered linked list with multiple “layers” (express lanes).
+
+Bottom layer = all nodes. Higher layers skip many nodes.
+
+Search starts at highest layer, moves down when overshooting target.
+
+Expected search time = O(log n).
+
+Mathematical Basis
+
+For n nodes, max level ≈ ⌊log₂n⌋+1.
+
+Node at position i·2^(k‑1) has a pointer to position (i+1)·2^(k‑1) at level k.
+
+Approximately half the nodes at level 1, quarter at level 2, etc.
+
+Implementation
+
+Each SkipNode has an array next[] of size = node’s level.
+
+Head has an array of size maxLevel.
+
+Search Algorithm
+
+Traverse each level from highest to lowest, move forward until next > target or end, then drop down.
+
+Insertion
+
+Choose node level randomly according to probability distribution (e.g., ½ at level 1, ¼ at level 2, …).
+
+Find predecessors at each level, then link the new node.
+
+Deletion
+
+Locate node (search).
+
+Find all predecessors (one per level).
+
+Update their next pointers to bypass the deleted node.
+
+Efficiency
+
+Expected time for search/insert/delete = O(log n).
+
+Randomisation avoids worst‑case input degradation.
+
