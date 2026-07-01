@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Progress tracker utility for exam preparation.
 """
 Pro Progress Tracker - Enhanced Version
 Features: Date tracking, batch operations, enhanced visuals
@@ -41,6 +42,7 @@ def save_progress_data(data):
 
 def load_topics_from_file(filename):
     """Load topics from a text file"""
+    # From projects/utility-tools/ to root/learning/module-topics/topics/
     topics_dir = os.path.join(get_base_dir(), '..', '..', 'learning', 'module-topics', 'topics')
     filepath = os.path.join(topics_dir, filename)
     topics = []
@@ -246,67 +248,65 @@ def show_all_progress():
 
     print_header("OVERALL PROGRESS DASHBOARD")
 
-    subjects = {
-        'COS212': ('COS 212 - Data Structures', '##
+    for subject_key, subject in data.items():
+        name = subject['name']
+        topics = subject['topics']
+        completed_data = subject['completed']
+        exam_date = subject.get('exam_date')
 
+        total = len(topics)
+        done = sum(1 for t in completed_data if t['completed'])
+        days_left = days_until(exam_date)
 
+        percentage = (done / total * 100) if total > 0 else 0
+        filled = int(20 * done / total) if total > 0 else 0
+        bar = "█" * filled + "░" * (20 - filled)
 
-# Module Progress Tracker - Pro Version
+        print(f"{subject_key:6} | [{bar}] {percentage:5.1f}% | {done:2}/{total:2} | Exam: {exam_date} ({days_left:2} days)")
 
-Ready to use! This enhanced tracker includes:
-- Date tracking for when topics were completed
-- Exam date countdowns
-- Batch topic operations
-- Enhanced visual progress display
-- Progress statistics
+    print("-" * 60)
 
-## Usage:
+if __name__ == "__main__":
+    # Ensure data is initialized
+    if not os.path.exists(get_data_file()):
+        initialize_subject_data()
 
-### Check Progress:
-```bash
-python pro_tracker.py showall
-```
+    if len(sys.argv) < 2:
+        print("Usage:")
+        print("  python pro_tracker.py showall")
+        print("  python pro_tracker.py show <subject>")
+        print("  python pro_tracker.py complete <subject> <topic_numbers...>")
+        print("  python pro_tracker.py incomplete <subject> <topic_numbers...>")
+        sys.exit(1)
 
-### View Specific Module:
-```bash
-python pro_tracker.py show COS212
-```
+    command = sys.argv[1].lower()
 
-### Mark Topics Complete:
-```bash
-# Single topic
-python pro_tracker.py complete COS212 1
-
-# Multiple topics (batch)
-python pro_tracker.py complete COS212 1 2 3 4 5
-
-# Range (if you want to implement this later)
-# python pro_tracker.py complete COS212 1-5
-```
-
-### Mark Topics Incomplete:
-```bash
-python pro_tracker.py incomplete COS212 1
-```
-
-### Quick Stats:
-The showall view includes:
-- Progress bars with visual indicators
-- Days until each exam
-- Completion percentages
-- Recent activity tracking
-
-## Data Storage:
-Your progress is automatically saved in `pro_progress_data.json` in the same directory.
-
-## Features:
-✅ Date tracking for completion/review
-✅ Batch topic operations
-✅ Exam countdown timers
-✅ Visual progress bars
-✅ Persistent JSON storage
-✅ Clean, readable interface
-✅ Error handling and validation
-
-The tracker is designed to be fast, efficient, and focused on what matters for your exam preparation.
-"""
+    if command == "showall":
+        show_all_progress()
+    elif command == "show":
+        if len(sys.argv) < 3:
+            print("Error: Subject key required")
+        else:
+            display_subject_progress(sys.argv[2].upper())
+    elif command == "complete":
+        if len(sys.argv) < 4:
+            print("Error: Subject key and topic number(s) required")
+        else:
+            subject_key = sys.argv[2].upper()
+            try:
+                topic_numbers = [int(n) for n in sys.argv[3:]]
+                update_topic_status(subject_key, topic_numbers, mark_complete=True)
+            except ValueError:
+                print("Error: Topic numbers must be integers")
+    elif command == "incomplete":
+        if len(sys.argv) < 4:
+            print("Error: Subject key and topic number(s) required")
+        else:
+            subject_key = sys.argv[2].upper()
+            try:
+                topic_numbers = [int(n) for n in sys.argv[3:]]
+                update_topic_status(subject_key, topic_numbers, mark_complete=False)
+            except ValueError:
+                print("Error: Topic numbers must be integers")
+    else:
+        print(f"Unknown command: {command}")
