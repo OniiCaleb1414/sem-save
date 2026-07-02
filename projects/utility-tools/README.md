@@ -19,9 +19,12 @@ python3 projects/utility-tools/pro_tracker.py showall
 python3 projects/utility-tools/pro_tracker.py web
 ```
 This starts a local server and opens the graphical dashboard. From the website, you can:
-- **Add** new modules using the "+ Add New Module" button.
-- **Edit** existing module names and exam dates using the "Edit" button on each card.
-- **Delete** modules using the "Delete" button.
+- **Add** new modules using the "+ Add New Module" button. You can load topics from a file OR enter them manually in the text area.
+- **Manage Topics**: Click a module's progress summary to expand the topic list.
+- **Rate Topics**: Click the stars (1-5) next to each topic to rate your understanding.
+- **Edit/Delete Topics**: Use the ✎ and × buttons to modify individual topics.
+- **Edit Modules**: Use the "Edit" button on each card to update its name or exam date.
+- **Delete Modules**: Use the "Delete" button.
 
 ### Add New Module:
 ```bash

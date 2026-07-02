@@ -73,6 +73,45 @@
             justify-content: space-between;
             font-size: 0.95em;
             color: #555;
+            cursor: pointer;
+            padding: 5px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .topic-list {
+            display: none;
+            margin-top: 15px;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+            visibility: visible;
+        }
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .topic-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-grow: 1;
+        }
+        .rating-stars {
+            color: #f1c40f;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin: 0 10px;
+        }
+        .star-empty { color: #ccc; }
+        .topic-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 0.8em;
         }
         .loading {
             text-align: center;
@@ -147,8 +186,10 @@
                 <input type="text" id="modName">
             </div>
             <div class="form-group" id="topicFileGroup">
-                <label for="modFile">Topic File (in module-topics/topics/):</label>
+                <label for="modFile">Topic File (optional):</label>
                 <input type="text" id="modFile" placeholder="e.g. mth101_topics.txt">
+                <p style="font-size: 0.8em; color: #666; margin-top: 5px;">OR enter topics manually (one per line):</p>
+                <textarea id="manualTopics" style="width: 100%; height: 80px; box-sizing: border-box;"></textarea>
             </div>
             <div class="form-group">
                 <label for="modDate">Exam Date (YYYY-MM-DD):</label>
@@ -162,12 +203,15 @@
     </div>
 
     <script>
+        let expandedModules = new Set();
+
         async function loadData() {
             try {
                 const response = await fetch('pro_progress_data.json');
                 if (!response.ok) throw new Error('Could not load data file');
                 const data = await response.json();
                 renderDashboard(data);
+                return data;
             } catch (error) {
                 document.getElementById('dashboard').innerHTML = `<p class="error">Error: ${error.message}<br>Make sure you are running a local server or opening the file correctly.</p>`;
             }
@@ -196,6 +240,31 @@
 
                 const card = document.createElement('div');
                 card.className = 'subject-card';
+
+                let topicsHtml = '';
+                subject.topics.forEach((topic, index) => {
+                    const comp = subject.completed[index];
+                    const rating = comp.rating || 0;
+                    let stars = '';
+                    for (let i = 1; i <= 5; i++) {
+                        stars += `<span class="${i <= rating ? '' : 'star-empty'}" onclick="rateTopic('${key}', ${index}, ${i})">★</span>`;
+                    }
+
+                    topicsHtml += `
+                        <div class="topic-item">
+                            <div class="topic-info">
+                                <input type="checkbox" ${comp.completed ? 'checked' : ''} onclick="toggleTopic('${key}', ${index}, this.checked)">
+                                <span>${topic}</span>
+                            </div>
+                            <div class="rating-stars">${stars}</div>
+                            <div class="topic-actions">
+                                <button class="btn btn-edit btn-small" onclick="editTopic('${key}', ${index}, '${topic}')">✎</button>
+                                <button class="btn btn-delete btn-small" onclick="deleteTopic('${key}', ${index})">×</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
                 card.innerHTML = `
                     <div class="subject-header">
                         <span class="subject-name">${subject.name} (${key})</span>
@@ -208,12 +277,87 @@
                     <div class="progress-container">
                         <div class="progress-bar" style="width: ${percentage}%"></div>
                     </div>
-                    <div class="stats">
+                    <div class="stats" onclick="toggleTopics('${key}')">
                         <span>Progress: ${percentage}%</span>
-                        <span>Completed: ${done} / ${total} topics</span>
+                        <span>Completed: ${done} / ${total} topics (Click to expand)</span>
+                    </div>
+                    <div id="topics-${key}" class="topic-list" style="display: ${expandedModules.has(key) ? 'block' : 'none'}">
+                        ${topicsHtml}
+                        <div style="margin-top:10px; display:flex; gap:10px;">
+                            <input type="text" id="new-topic-${key}" placeholder="Add new topic..." style="flex-grow:1; padding:5px;">
+                            <button class="btn btn-add btn-small" onclick="addTopic('${key}')">Add</button>
+                        </div>
                     </div>
                 `;
                 dashboard.appendChild(card);
+            }
+        }
+
+        function toggleTopics(key) {
+            const el = document.getElementById(`topics-${key}`);
+            if (el.style.display === 'block') {
+                el.style.display = 'none';
+                expandedModules.delete(key);
+            } else {
+                el.style.display = 'block';
+                expandedModules.add(key);
+            }
+        }
+
+        async function modifyTopic(key, index, action, payload = {}) {
+            const res = await fetch('/api/modify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'modify_topic',
+                    key: key,
+                    index: index,
+                    topic_action: action,
+                    ...payload
+                })
+            });
+            if (res.ok) loadData();
+        }
+
+        function toggleTopic(key, index, completed) {
+            modifyTopic(key, index, 'toggle', { completed });
+        }
+
+        function rateTopic(key, index, rating) {
+            modifyTopic(key, index, 'rate', { rating });
+        }
+
+        function editTopic(key, index, currentValue) {
+            const newValue = prompt("Edit topic:", currentValue);
+            if (newValue && newValue !== currentValue) {
+                modifyTopic(key, index, 'edit', { value: newValue });
+            }
+        }
+
+        function deleteTopic(key, index) {
+            if (confirm("Delete this topic?")) {
+                modifyTopic(key, index, 'delete');
+            }
+        }
+
+        async function addTopic(key) {
+            const input = document.getElementById(`new-topic-${key}`);
+            const value = input.value.trim();
+            if (!value) return;
+
+            const res = await fetch('/api/modify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'add_topic',
+                    key: key,
+                    value: value
+                })
+            });
+            if (res.ok) {
+                input.value = '';
+                expandedModules.add(key);
+                await loadData();
             }
         }
 
@@ -224,6 +368,7 @@
             document.getElementById('modKey').disabled = false;
             document.getElementById('modName').value = '';
             document.getElementById('modFile').value = '';
+            document.getElementById('manualTopics').value = '';
             document.getElementById('topicFileGroup').style.display = 'block';
             document.getElementById('modDate').value = '';
             document.getElementById('moduleModal').style.display = 'block';
@@ -258,7 +403,12 @@
             };
 
             if (!isEdit) {
-                payload.topic_file = document.getElementById('modFile').value;
+                const manual = document.getElementById('manualTopics').value.trim();
+                if (manual) {
+                    payload.topics = manual.split('\n').map(t => t.trim()).filter(t => t);
+                } else {
+                    payload.topic_file = document.getElementById('modFile').value;
+                }
             }
 
             const res = await fetch('/api/modify', {

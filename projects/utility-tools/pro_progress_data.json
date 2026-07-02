@@ -20,62 +20,74 @@
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": "2026-07-01T20:04:09.357544"
-      },
-      {
-        "completed": true,
-        "completed_date": "2026-07-01T20:04:09.357548",
-        "last_reviewed": "2026-07-01T20:04:09.357551"
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
       }
     ]
   },
@@ -100,62 +112,74 @@
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       }
     ]
   },
@@ -178,132 +202,91 @@
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       }
     ]
   },
-  "TEST101": {
-    "name": "Test Subject",
+  "MANUAL101": {
+    "name": "Manual Subject",
     "topics": [
-      "Graph Basics: Terminology, representations (adjacency list vs matrix), paths, cycles, complete graphs, graph vs tree",
-      "Graph Traversals: Depth-First Search (DFS) recursive/iterative, Breadth-First Search (BFS), handling disconnected graphs",
-      "Unweighted Shortest Path: BFS relationship, naive algorithm, early termination, limitations for weighted graphs",
-      "Topological Sort: Definition, applicability to DAGs only, recursive (DFS-based) and iterative (Kahn's) approaches, cycle detection, applications",
-      "Weighted Shortest Paths: Dijkstra's algorithm (non-negative weights), Bellman-Ford style label correcting, Floyd-Warshall all-pairs, limitations with negative weights/cycles",
-      "Disjoint Sets and Union-Find: Array-based forest representation, find operation, union operation (simple and union-by-size), path compression, applications (maze generation, cycle detection)",
-      "Minimum Spanning Trees: Prim's algorithm (vertex-based), Kruskal's algorithm (edge-based with Union-Find), applications in network design",
-      "Connectivity in Undirected Graphs: Articulation points, biconnected components, finding articulation points using DFS (low/high values)",
-      "Connectivity in Directed Graphs: Weak vs strong connectivity, strongly connected components (SCC), Tarjan's algorithm, meta-graph/condensation graph",
-      "Greedy Algorithms: Huffman coding for data compression, entropy, optimal prefix codes, algorithm implementation",
-      "Dynamic Programming: Concept, overlapping subproblems, memoization, bottom-up/top-down approaches, Fibonacci example, general recurrence examples",
-      "Randomized Algorithms: Skip list structure, search/insert/delete algorithms, expected O(log n) time, probabilistic balancing"
+      "Topic A",
+      "Topic B",
+      "Topic C"
     ],
-    "exam_date": "2026-12-25",
+    "exam_date": "2026-08-01",
     "completed": [
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 5
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       },
       {
         "completed": false,
         "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null
+        "last_reviewed": null,
+        "rating": 0
       }
     ]
   }
