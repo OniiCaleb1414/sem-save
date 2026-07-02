@@ -85,6 +85,52 @@
             padding-top: 10px;
             visibility: visible;
         }
+        .assessment-section {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .assessment-header {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .assessment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        .assessment-sub {
+            padding-left: 20px;
+            color: #666;
+            font-size: 0.85em;
+        }
+        .mark-input {
+            width: 50px;
+            padding: 2px 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            text-align: right;
+        }
+        .grade-summary {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+        }
+        .status-pass { color: #2ecc71; }
+        .status-fail { color: #e74c3c; }
+        .status-warn { color: #f39c12; }
         .topic-item {
             display: flex;
             align-items: center;
@@ -265,6 +311,58 @@
                     `;
                 });
 
+                let assessmentHtml = '';
+                let semesterMark = 0;
+                let finalMark = 0;
+                let hasExam = false;
+
+                if (subject.assessments && subject.assessments.components) {
+                    assessmentHtml = '<div class="assessment-section"><div class="assessment-header">Assessments & Grading</div>';
+
+                    subject.assessments.components.forEach((comp, cIdx) => {
+                        let compMark = parseFloat(comp.mark) || 0;
+
+                        if (comp.sub_components) {
+                            assessmentHtml += `<div class="assessment-item"><span>${comp.name} (${(comp.weight*100).toFixed(0)}%)</span></div>`;
+                            let subCalc = 0;
+                            comp.sub_components.forEach((sub, sIdx) => {
+                                let subMark = sub.mark !== null ? parseFloat(sub.mark) : null;
+                                let displayMark = subMark !== null ? subMark : '';
+                                assessmentHtml += `
+                                    <div class="assessment-item assessment-sub">
+                                        <span>${sub.name} (${(sub.weight*100).toFixed(0)}%)</span>
+                                        <input type="number" class="mark-input" value="${displayMark}" placeholder="%"
+                                            onchange="updateMark('${key}', ${cIdx}, ${sIdx}, this.value)">
+                                    </div>`;
+                                if (subMark !== null) subCalc += (subMark * sub.weight);
+                            });
+                            compMark = subCalc;
+                        } else {
+                            let displayMark = comp.mark !== null ? parseFloat(comp.mark) : '';
+                            assessmentHtml += `
+                                <div class="assessment-item">
+                                    <span>${comp.name} (${(comp.weight*100).toFixed(0)}%)</span>
+                                    <input type="number" class="mark-input" value="${displayMark}" placeholder="%"
+                                        onchange="updateMark('${key}', ${cIdx}, null, this.value)">
+                                </div>`;
+                            if (comp.name.includes("Exam")) hasExam = true;
+                        }
+
+                        finalMark += (compMark * comp.weight);
+                        if (comp.name.includes("Semester")) semesterMark = compMark;
+                    });
+
+                    let passStatus = finalMark >= 50 ? 'status-pass' : 'status-fail';
+                    let semStatus = semesterMark >= 40 ? 'status-pass' : 'status-warn';
+
+                    assessmentHtml += `
+                        <div class="grade-summary">
+                            <span class="${semStatus}">Semester: ${semesterMark.toFixed(1)}%</span>
+                            <span class="${passStatus}">Final: ${finalMark.toFixed(1)}%</span>
+                        </div>
+                    </div>`;
+                }
+
                 card.innerHTML = `
                     <div class="subject-header">
                         <span class="subject-name">${subject.name} (${key})</span>
@@ -282,6 +380,7 @@
                         <span>Completed: ${done} / ${total} topics (Click to expand)</span>
                     </div>
                     <div id="topics-${key}" class="topic-list" style="display: ${expandedModules.has(key) ? 'block' : 'none'}">
+                        ${assessmentHtml}
                         ${topicsHtml}
                         <div style="margin-top:10px; display:flex; gap:10px;">
                             <input type="text" id="new-topic-${key}" placeholder="Add new topic..." style="flex-grow:1; padding:5px;">
@@ -321,6 +420,21 @@
 
         function toggleTopic(key, index, completed) {
             modifyTopic(key, index, 'toggle', { completed });
+        }
+
+        async function updateMark(key, compIdx, subIdx, mark) {
+            const res = await fetch('/api/modify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'update_assessment',
+                    key: key,
+                    comp_idx: compIdx,
+                    sub_idx: subIdx,
+                    mark: mark === '' ? null : parseFloat(mark)
+                })
+            });
+            if (res.ok) loadData();
         }
 
         function rateTopic(key, index, rating) {

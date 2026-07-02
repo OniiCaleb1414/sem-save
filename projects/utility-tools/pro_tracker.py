@@ -32,13 +32,33 @@ def load_progress_data():
             with open(data_file, 'r', encoding='utf-8') as f:
                 data = json.load(f)
 
-            # Migration: Ensure all topics have a rating field
+            # Migration: Ensure all topics have a rating field and assessments exist
             modified = False
             for subject in data.values():
                 for comp in subject.get('completed', []):
                     if 'rating' not in comp:
                         comp['rating'] = 0
                         modified = True
+                if 'assessments' not in subject:
+                    subject['assessments'] = {
+                        "components": [
+                            {
+                                "name": "Semester Mark",
+                                "weight": 0.5,
+                                "mark": None,
+                                "sub_components": [
+                                    {"name": "Assignments/Tests", "weight": 0.3, "mark": None},
+                                    {"name": "Semester Tests", "weight": 0.7, "mark": None}
+                                ]
+                            },
+                            {
+                                "name": "Examination Mark",
+                                "weight": 0.5,
+                                "mark": None
+                            }
+                        ]
+                    }
+                    modified = True
 
             if modified:
                 save_progress_data(data)
@@ -373,6 +393,20 @@ def start_web_dashboard():
 
                             if success:
                                 success = save_progress_data(data)
+
+                    elif action == 'update_assessment':
+                        key = request.get('key').upper()
+                        comp_idx = request.get('comp_idx')
+                        sub_idx = request.get('sub_idx')
+                        mark = request.get('mark')
+
+                        if key in data:
+                            comp = data[key]['assessments']['components'][comp_idx]
+                            if sub_idx is not None:
+                                comp['sub_components'][sub_idx]['mark'] = mark
+                            else:
+                                comp['mark'] = mark
+                            success = save_progress_data(data)
 
                     elif action == 'add_topic':
                         key = request.get('key').upper()
