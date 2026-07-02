@@ -284,12 +284,70 @@ def start_web_dashboard():
     port = 8000
     base_dir = get_base_dir()
 
-    # Custom handler to serve from the specific directory
+    # Custom handler to serve from the specific directory and handle API calls
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=base_dir, **kwargs)
+
         def log_message(self, format, *args):
             return # Disable logging to stdout for cleaner output
+
+        def do_POST(self):
+            if self.path == '/api/modify':
+                content_length = int(self.headers['Content-Length'])
+                post_data = self.rfile.read(content_length)
+                try:
+                    request = json.loads(post_data.decode('utf-8'))
+                    action = request.get('action')
+                    success = False
+
+                    data = load_progress_data()
+
+                    if action == 'add':
+                        key = request.get('key').upper()
+                        name = request.get('name')
+                        topic_file = request.get('topic_file')
+                        exam_date = request.get('exam_date')
+
+                        topics = load_topics_from_file(topic_file)
+                        if topics:
+                            completed_data = [{'completed': False, 'completed_date': None, 'last_reviewed': None} for _ in range(len(topics))]
+                            data[key] = {
+                                'name': name,
+                                'topics': topics,
+                                'exam_date': exam_date,
+                                'completed': completed_data
+                            }
+                            success = save_progress_data(data)
+
+                    elif action == 'edit':
+                        key = request.get('key').upper()
+                        if key in data:
+                            if 'name' in request: data[key]['name'] = request['name']
+                            if 'exam_date' in request: data[key]['exam_date'] = request['exam_date']
+                            success = save_progress_data(data)
+
+                    elif action == 'delete':
+                        key = request.get('key').upper()
+                        if key in data:
+                            del data[key]
+                            success = save_progress_data(data)
+
+                    if success:
+                        self.send_response(200)
+                        self.send_header('Content-type', 'application/json')
+                        self.end_headers()
+                        self.wfile.write(json.dumps({'status': 'success'}).encode('utf-8'))
+                    else:
+                        self.send_response(400)
+                        self.end_headers()
+                except Exception as e:
+                    self.send_response(500)
+                    self.end_headers()
+                    print(f"!!! API Error: {e}")
+            else:
+                self.send_response(404)
+                self.end_headers()
 
     def serve():
         socketserver.TCPServer.allow_reuse_address = True
@@ -309,10 +367,6 @@ def start_web_dashboard():
     # Give the server a moment to start
     import time
     time.sleep(1)
-
-    url = f"http://localhost:{port}/dashboard.html"
-    print(f">>> Opening {url}...")
-    webbrowser.open(url)
 
     # Keep the main thread alive while the server is running
     try:
