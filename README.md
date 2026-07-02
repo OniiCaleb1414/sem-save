@@ -10,10 +10,9 @@ A Python-based CLI tool to track exam preparation progress.
    ```bash
    python3 projects/utility-tools/pro_tracker.py showall
    ```
-3. **Web View**: Run a local server to view the graphical dashboard:
+3. **Web View**: Simply run the following command to start the server and open the dashboard:
    ```bash
-   python3 -m http.server 8000 --directory projects/utility-tools
+   python3 projects/utility-tools/pro_tracker.py web
    ```
-   Then open `http://localhost:8000/dashboard.html` in your browser.
 
 See [projects/utility-tools/README.md](projects/utility-tools/README.md) for more commands.
