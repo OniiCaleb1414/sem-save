@@ -14,11 +14,14 @@ Ready to use! This enhanced tracker includes:
 python3 projects/utility-tools/pro_tracker.py showall
 ```
 
-### Check Progress (Web):
+### Manage Modules (Web):
 ```bash
 python3 projects/utility-tools/pro_tracker.py web
 ```
-This will start a local server and automatically open the graphical dashboard in your browser.
+This starts a local server and opens the graphical dashboard. From the website, you can:
+- **Add** new modules using the "+ Add New Module" button.
+- **Edit** existing module names and exam dates using the "Edit" button on each card.
+- **Delete** modules using the "Delete" button.
 
 ### Add New Module:
 ```bash

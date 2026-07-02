@@ -82,12 +82,83 @@
             color: #e74c3c;
             text-align: center;
         }
+        .admin-controls {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.8; }
+        .btn-add { background-color: #2ecc71; color: white; }
+        .btn-edit { background-color: #3498db; color: white; margin-left: 10px; }
+        .btn-delete { background-color: #e74c3c; color: white; margin-left: 10px; }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Exam Preparation Dashboard</h1>
+        <div class="admin-controls">
+            <button class="btn btn-add" onclick="showAddModal()">+ Add New Module</button>
+        </div>
         <div id="dashboard" class="loading">Loading progress data...</div>
+    </div>
+
+    <!-- Modals -->
+    <div id="moduleModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add New Module</h2>
+            <input type="hidden" id="editKey">
+            <div class="form-group">
+                <label for="modKey">Module Code (e.g. COS212):</label>
+                <input type="text" id="modKey">
+            </div>
+            <div class="form-group">
+                <label for="modName">Subject Name:</label>
+                <input type="text" id="modName">
+            </div>
+            <div class="form-group" id="topicFileGroup">
+                <label for="modFile">Topic File (in module-topics/topics/):</label>
+                <input type="text" id="modFile" placeholder="e.g. mth101_topics.txt">
+            </div>
+            <div class="form-group">
+                <label for="modDate">Exam Date (YYYY-MM-DD):</label>
+                <input type="text" id="modDate">
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="hideModal()">Cancel</button>
+                <button class="btn btn-add" id="saveBtn" onclick="saveModule()">Save</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -128,8 +199,12 @@
                 card.innerHTML = `
                     <div class="subject-header">
                         <span class="subject-name">${subject.name} (${key})</span>
-                        <span class="exam-date">Exam: ${subject.exam_date} (${daysLeft})</span>
+                        <div>
+                            <button class="btn btn-edit" onclick="showEditModal('${key}', '${subject.name}', '${subject.exam_date}')">Edit</button>
+                            <button class="btn btn-delete" onclick="deleteModule('${key}')">Delete</button>
+                        </div>
                     </div>
+                    <div class="exam-date">Exam: ${subject.exam_date} (${daysLeft})</div>
                     <div class="progress-container">
                         <div class="progress-bar" style="width: ${percentage}%"></div>
                     </div>
@@ -139,6 +214,80 @@
                     </div>
                 `;
                 dashboard.appendChild(card);
+            }
+        }
+
+        function showAddModal() {
+            document.getElementById('modalTitle').innerText = 'Add New Module';
+            document.getElementById('editKey').value = '';
+            document.getElementById('modKey').value = '';
+            document.getElementById('modKey').disabled = false;
+            document.getElementById('modName').value = '';
+            document.getElementById('modFile').value = '';
+            document.getElementById('topicFileGroup').style.display = 'block';
+            document.getElementById('modDate').value = '';
+            document.getElementById('moduleModal').style.display = 'block';
+        }
+
+        function showEditModal(key, name, date) {
+            document.getElementById('modalTitle').innerText = 'Edit Module';
+            document.getElementById('editKey').value = key;
+            document.getElementById('modKey').value = key;
+            document.getElementById('modKey').disabled = true;
+            document.getElementById('modName').value = name;
+            document.getElementById('topicFileGroup').style.display = 'none';
+            document.getElementById('modDate').value = date;
+            document.getElementById('moduleModal').style.display = 'block';
+        }
+
+        function hideModal() {
+            document.getElementById('moduleModal').style.display = 'none';
+        }
+
+        async function saveModule() {
+            const key = document.getElementById('modKey').value;
+            const name = document.getElementById('modName').value;
+            const date = document.getElementById('modDate').value;
+            const isEdit = document.getElementById('editKey').value !== '';
+
+            const payload = {
+                action: isEdit ? 'edit' : 'add',
+                key: key,
+                name: name,
+                exam_date: date
+            };
+
+            if (!isEdit) {
+                payload.topic_file = document.getElementById('modFile').value;
+            }
+
+            const res = await fetch('/api/modify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                hideModal();
+                loadData();
+            } else {
+                alert('Error saving module. Make sure fields are correct and topic file exists.');
+            }
+        }
+
+        async function deleteModule(key) {
+            if (!confirm(`Are you sure you want to delete ${key}?`)) return;
+
+            const res = await fetch('/api/modify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'delete', key: key })
+            });
+
+            if (res.ok) {
+                loadData();
+            } else {
+                alert('Error deleting module.');
             }
         }
 
