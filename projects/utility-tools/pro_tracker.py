@@ -8,6 +8,10 @@ Features: Date tracking, batch operations, enhanced visuals
 import json
 import os
 import sys
+import webbrowser
+import http.server
+import socketserver
+import threading
 from datetime import datetime, timedelta
 
 def get_base_dir():
@@ -275,6 +279,48 @@ def update_topic_status(subject_key, topic_numbers, mark_complete=True):
         print("!!! Failed to save progress")
         return False
 
+def start_web_dashboard():
+    """Start a local server and open the dashboard in the browser"""
+    port = 8000
+    base_dir = get_base_dir()
+
+    # Custom handler to serve from the specific directory
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=base_dir, **kwargs)
+        def log_message(self, format, *args):
+            return # Disable logging to stdout for cleaner output
+
+    def serve():
+        socketserver.TCPServer.allow_reuse_address = True
+        try:
+            with socketserver.TCPServer(("", port), Handler) as httpd:
+                print(f">>> Serving dashboard at http://localhost:{port}/dashboard.html")
+                print(">>> Press Ctrl+C to stop the server")
+                httpd.serve_forever()
+        except OSError:
+            print(f"!!! Error: Port {port} is already in use.")
+            print(f"!!! You might already have a server running.")
+
+    # Start server in a thread so we can open the browser
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+
+    # Give the server a moment to start
+    import time
+    time.sleep(1)
+
+    url = f"http://localhost:{port}/dashboard.html"
+    print(f">>> Opening {url}...")
+    webbrowser.open(url)
+
+    # Keep the main thread alive while the server is running
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\n>>> Server stopped.")
+
 def show_all_progress():
     """Show progress for all subjects with exam info in a formatted table"""
     data = load_progress_data()
@@ -327,6 +373,8 @@ if __name__ == "__main__":
 
     if command == "showall":
         show_all_progress()
+    elif command == "web":
+        start_web_dashboard()
     elif command == "addsubject":
         if len(sys.argv) < 6:
             print("Error: Missing arguments")

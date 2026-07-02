@@ -15,7 +15,10 @@ python3 projects/utility-tools/pro_tracker.py showall
 ```
 
 ### Check Progress (Web):
-Open `projects/utility-tools/dashboard.html` in your browser. (Note: For best results, use a local live server or ensure CORS allows local file fetching).
+```bash
+python3 projects/utility-tools/pro_tracker.py web
+```
+This will start a local server and automatically open the graphical dashboard in your browser.
 
 ### Add New Module:
 ```bash
