@@ -58,8 +58,41 @@ def load_topics_from_file(filename):
         return []
     return topics
 
+def add_subject(subject_key, subject_name, topic_file, exam_date):
+    """Add a new subject to the progress data"""
+    data = load_progress_data()
+
+    if subject_key in data:
+        print(f"Subject {subject_key} already exists.")
+        return False
+
+    topics = load_topics_from_file(topic_file)
+    if not topics:
+        print(f"No topics found in {topic_file}. Please check the file.")
+        return False
+
+    completed_data = []
+    for _ in range(len(topics)):
+        completed_data.append({
+            'completed': False,
+            'completed_date': None,
+            'last_reviewed': None
+        })
+
+    data[subject_key] = {
+        'name': subject_name,
+        'topics': topics,
+        'exam_date': exam_date,
+        'completed': completed_data
+    }
+
+    if save_progress_data(data):
+        print(f">>> Subject {subject_key} added successfully!")
+        return True
+    return False
+
 def initialize_subject_data():
-    """Initialize data for all subjects if not present"""
+    """Initialize data for all default subjects if not present"""
     data = load_progress_data()
 
     # Subjects configuration with exam dates
@@ -69,10 +102,13 @@ def initialize_subject_data():
         'EBN': ('EBN - Electrical Circuits', 'ebn_topics.txt', '2026-06-10')
     }
 
+    modified = False
     # Initialize each subject
     for subject_key, (subject_name, topic_file, exam_date) in subjects.items():
         if subject_key not in data:
             topics = load_topics_from_file(topic_file)
+            if not topics:
+                continue
             # Initialize with completion dates (null means not completed)
             completed_data = []
             for i in range(len(topics)):
@@ -87,9 +123,10 @@ def initialize_subject_data():
                 'exam_date': exam_date,
                 'completed': completed_data
             }
+            modified = True
 
     # Save initialized data
-    if data:
+    if modified:
         save_progress_data(data)
 
     return data
@@ -239,17 +276,24 @@ def update_topic_status(subject_key, topic_numbers, mark_complete=True):
         return False
 
 def show_all_progress():
-    """Show progress for all subjects with exam info"""
+    """Show progress for all subjects with exam info in a formatted table"""
     data = load_progress_data()
 
     if not data:
         print("No progress data found")
         return
 
-    print_header("OVERALL PROGRESS DASHBOARD")
+    print_header("OVERALL PROGRESS DASHBOARD", width=85)
+
+    # Table header
+    print(f"{'CODE':<8} | {'SUBJECT NAME':<25} | {'PROGRESS BAR':<22} | {'%':<6} | {'DONE':<5} | {'EXAM':<10}")
+    print("-" * 85)
 
     for subject_key, subject in data.items():
         name = subject['name']
+        # Truncate long names for table
+        display_name = name[:25]
+
         topics = subject['topics']
         completed_data = subject['completed']
         exam_date = subject.get('exam_date')
@@ -262,9 +306,9 @@ def show_all_progress():
         filled = int(20 * done / total) if total > 0 else 0
         bar = "█" * filled + "░" * (20 - filled)
 
-        print(f"{subject_key:6} | [{bar}] {percentage:5.1f}% | {done:2}/{total:2} | Exam: {exam_date} ({days_left:2} days)")
+        print(f"{subject_key:<8} | {display_name:<25} | [{bar}] | {percentage:>5.1f}% | {done:>2}/{total:<2} | {exam_date} ({days_left}d)")
 
-    print("-" * 60)
+    print("=" * 85)
 
 if __name__ == "__main__":
     # Ensure data is initialized
@@ -283,6 +327,13 @@ if __name__ == "__main__":
 
     if command == "showall":
         show_all_progress()
+    elif command == "addsubject":
+        if len(sys.argv) < 6:
+            print("Error: Missing arguments")
+            print("Usage: python pro_tracker.py addsubject <key> <name> <topic_file> <exam_date>")
+            print("Example: python pro_tracker.py addsubject MTH101 'Mathematics 101' mth101_topics.txt 2026-11-20")
+        else:
+            add_subject(sys.argv[2].upper(), sys.argv[3], sys.argv[4], sys.argv[5])
     elif command == "show":
         if len(sys.argv) < 3:
             print("Error: Subject key required")

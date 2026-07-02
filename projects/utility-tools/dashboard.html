@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .subject-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+        .subject-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .subject-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .exam-date {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            background: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .progress-container {
+            background: #eee;
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95em;
+            color: #555;
+        }
+        .loading {
+            text-align: center;
+            font-style: italic;
+        }
+        .error {
+            color: #e74c3c;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Exam Preparation Dashboard</h1>
+        <div id="dashboard" class="loading">Loading progress data...</div>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                const response = await fetch('pro_progress_data.json');
+                if (!response.ok) throw new Error('Could not load data file');
+                const data = await response.json();
+                renderDashboard(data);
+            } catch (error) {
+                document.getElementById('dashboard').innerHTML = `<p class="error">Error: ${error.message}<br>Make sure you are running a local server or opening the file correctly.</p>`;
+            }
+        }
+
+        function calculateDaysLeft(dateStr) {
+            if (!dateStr) return 'N/A';
+            const examDate = new Date(dateStr);
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const diffTime = examDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays >= 0 ? diffDays + ' days' : 'Passed';
+        }
+
+        function renderDashboard(data) {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = '';
+            dashboard.classList.remove('loading');
+
+            for (const [key, subject] of Object.entries(data)) {
+                const total = subject.topics.length;
+                const done = subject.completed.filter(t => t.completed).length;
+                const percentage = total > 0 ? (done / total * 100).toFixed(1) : 0;
+                const daysLeft = calculateDaysLeft(subject.exam_date);
+
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.innerHTML = `
+                    <div class="subject-header">
+                        <span class="subject-name">${subject.name} (${key})</span>
+                        <span class="exam-date">Exam: ${subject.exam_date} (${daysLeft})</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="stats">
+                        <span>Progress: ${percentage}%</span>
+                        <span>Completed: ${done} / ${total} topics</span>
+                    </div>
+                `;
+                dashboard.appendChild(card);
+            }
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+</html>

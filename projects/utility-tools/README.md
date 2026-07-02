@@ -9,9 +9,19 @@ Ready to use! This enhanced tracker includes:
 
 ## Usage:
 
-### Check Progress:
+### Check Progress (CLI):
 ```bash
 python3 projects/utility-tools/pro_tracker.py showall
+```
+
+### Check Progress (Web):
+Open `projects/utility-tools/dashboard.html` in your browser. (Note: For best results, use a local live server or ensure CORS allows local file fetching).
+
+### Add New Module:
+```bash
+python3 projects/utility-tools/pro_tracker.py addsubject <key> <name> <topic_file> <exam_date>
+# Example:
+python3 projects/utility-tools/pro_tracker.py addsubject MTH101 'Calculus I' mth101_topics.txt 2026-11-15
 ```
 
 ### View Specific Module:
