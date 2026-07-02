@@ -12,6 +12,7 @@ import webbrowser
 import http.server
 import socketserver
 import threading
+import functools
 from datetime import datetime, timedelta
 
 def get_base_dir():
@@ -24,12 +25,25 @@ def get_data_file():
     return os.path.join(base_dir, 'pro_progress_data.json')
 
 def load_progress_data():
-    """Load progress data from JSON file"""
+    """Load progress data from JSON file and ensure schema consistency"""
     data_file = get_data_file()
     if os.path.exists(data_file):
         try:
             with open(data_file, 'r', encoding='utf-8') as f:
-                return json.load(f)
+                data = json.load(f)
+
+            # Migration: Ensure all topics have a rating field
+            modified = False
+            for subject in data.values():
+                for comp in subject.get('completed', []):
+                    if 'rating' not in comp:
+                        comp['rating'] = 0
+                        modified = True
+
+            if modified:
+                save_progress_data(data)
+
+            return data
         except Exception as e:
             return {}
     return {}
@@ -286,9 +300,6 @@ def start_web_dashboard():
 
     # Custom handler to serve from the specific directory and handle API calls
     class Handler(http.server.SimpleHTTPRequestHandler):
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, directory=base_dir, **kwargs)
-
         def log_message(self, format, *args):
             return # Disable logging to stdout for cleaner output
 
@@ -307,11 +318,17 @@ def start_web_dashboard():
                         key = request.get('key').upper()
                         name = request.get('name')
                         topic_file = request.get('topic_file')
+                        manual_topics = request.get('topics')
                         exam_date = request.get('exam_date')
 
-                        topics = load_topics_from_file(topic_file)
+                        topics = manual_topics if manual_topics else load_topics_from_file(topic_file)
                         if topics:
-                            completed_data = [{'completed': False, 'completed_date': None, 'last_reviewed': None} for _ in range(len(topics))]
+                            completed_data = [{
+                                'completed': False,
+                                'completed_date': None,
+                                'last_reviewed': None,
+                                'rating': 0
+                            } for _ in range(len(topics))]
                             data[key] = {
                                 'name': name,
                                 'topics': topics,
@@ -325,6 +342,48 @@ def start_web_dashboard():
                         if key in data:
                             if 'name' in request: data[key]['name'] = request['name']
                             if 'exam_date' in request: data[key]['exam_date'] = request['exam_date']
+                            success = save_progress_data(data)
+
+                    elif action == 'modify_topic':
+                        key = request.get('key').upper()
+                        topic_index = request.get('index')
+                        topic_action = request.get('topic_action')
+
+                        if key in data and 0 <= topic_index < len(data[key]['topics']):
+                            if topic_action == 'edit':
+                                data[key]['topics'][topic_index] = request.get('value')
+                                success = True
+                            elif topic_action == 'delete':
+                                data[key]['topics'].pop(topic_index)
+                                data[key]['completed'].pop(topic_index)
+                                success = True
+                            elif topic_action == 'rate':
+                                data[key]['completed'][topic_index]['rating'] = request.get('rating')
+                                success = True
+                            elif topic_action == 'toggle':
+                                is_done = request.get('completed')
+                                data[key]['completed'][topic_index]['completed'] = is_done
+                                if is_done:
+                                    now = datetime.now().isoformat()
+                                    data[key]['completed'][topic_index]['completed_date'] = now
+                                    data[key]['completed'][topic_index]['last_reviewed'] = now
+                                else:
+                                    data[key]['completed'][topic_index]['completed_date'] = None
+                                success = True
+
+                            if success:
+                                success = save_progress_data(data)
+
+                    elif action == 'add_topic':
+                        key = request.get('key').upper()
+                        if key in data:
+                            data[key]['topics'].append(request.get('value'))
+                            data[key]['completed'].append({
+                                'completed': False,
+                                'completed_date': None,
+                                'last_reviewed': None,
+                                'rating': 0
+                            })
                             success = save_progress_data(data)
 
                     elif action == 'delete':
@@ -351,8 +410,9 @@ def start_web_dashboard():
 
     def serve():
         socketserver.TCPServer.allow_reuse_address = True
+        handler = functools.partial(Handler, directory=base_dir)
         try:
-            with socketserver.TCPServer(("", port), Handler) as httpd:
+            with socketserver.TCPServer(("", port), handler) as httpd:
                 print(f">>> Serving dashboard at http://localhost:{port}/dashboard.html")
                 print(">>> Press Ctrl+C to stop the server")
                 httpd.serve_forever()
