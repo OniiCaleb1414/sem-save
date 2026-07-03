@@ -493,5 +493,138 @@
         }
       ]
     }
+  },
+  "ERS220": {
+    "name": "ERS 220 - Digital Systems",
+    "topics": [
+      "Analog vs. digital trade-offs, Number systems, and Boolean algebra",
+      "Logic families (CMOS/bipolar) and Programmable logic (SPLDs/FPGAs)",
+      "Two-level synthesis, Karnaugh maps, and Timing analysis (hazards/glitches)",
+      "Structural/dataflow VHDL",
+      "Bistable elements (latches, SR/D flip-flops)",
+      "Synchronous circuits",
+      "Finite State Machines: Moore vs. Mealy design, timing, state reduction/encoding",
+      "Behavioral VHDL for FSMs",
+      "Datapath components: registers, counters, comparators, binary adders",
+      "Advanced datapath architectures: subtractors, array multipliers, dividers, ALUs",
+      "Register Transfer Level (RTL) processor design",
+      "High-Level State Machines (HLSMs)"
+    ],
+    "exam_date": "2024-06-25",
+    "completed": [
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      }
+    ],
+    "assessments": {
+      "components": [
+        {
+          "name": "Semester Mark",
+          "weight": 0.5,
+          "mark": null,
+          "sub_components": [
+            {
+              "name": "Semester Test 1",
+              "weight": 0.3,
+              "mark": 80
+            },
+            {
+              "name": "Semester Test 2",
+              "weight": 0.3,
+              "mark": 70
+            },
+            {
+              "name": "Class Tests",
+              "weight": 0.1,
+              "mark": 90
+            },
+            {
+              "name": "Laboratories",
+              "weight": 0.15,
+              "mark": 100
+            },
+            {
+              "name": "Practical Test",
+              "weight": 0.15,
+              "mark": 60
+            }
+          ]
+        },
+        {
+          "name": "Examination Mark",
+          "weight": 0.5,
+          "mark": 75
+        }
+      ]
+    }
   }
 }
