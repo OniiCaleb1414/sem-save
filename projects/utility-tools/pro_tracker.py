@@ -462,6 +462,12 @@ def start_web_dashboard():
     import time
     time.sleep(1)
 
+    # Open the browser
+    try:
+        webbrowser.open(f"http://localhost:{port}/dashboard.html")
+    except Exception as e:
+        print(f"!!! Could not open browser: {e}")
+
     # Keep the main thread alive while the server is running
     try:
         while True:

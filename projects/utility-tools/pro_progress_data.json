@@ -414,5 +414,84 @@
         }
       ]
     }
+  },
+  "SWK122": {
+    "name": "SWK 122 - Statics",
+    "topics": [
+      "Theme 1: Particle Equilibrium",
+      "Theme 2: Rigid Body Equilibrium",
+      "Theme 3: Structural Analysis",
+      "Theme 4: Centroids and Second Moments of Area",
+      "Theme 5: Internal Forces in Structural Members"
+    ],
+    "exam_date": "2024-06-20",
+    "completed": [
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      },
+      {
+        "completed": false,
+        "completed_date": null,
+        "last_reviewed": null,
+        "rating": 0
+      }
+    ],
+    "assessments": {
+      "components": [
+        {
+          "name": "Semester Mark",
+          "weight": 0.5,
+          "mark": null,
+          "sub_components": [
+            {
+              "name": "Semester Test 1",
+              "weight": 0.3,
+              "mark": 75
+            },
+            {
+              "name": "Semester Test 2",
+              "weight": 0.45,
+              "mark": 60
+            },
+            {
+              "name": "Class Tests",
+              "weight": 0.15,
+              "mark": 85
+            },
+            {
+              "name": "Continuous Assessments",
+              "weight": 0.1,
+              "mark": 90
+            }
+          ]
+        },
+        {
+          "name": "Examination Mark",
+          "weight": 0.5,
+          "mark": 65
+        }
+      ]
+    }
   }
 }
