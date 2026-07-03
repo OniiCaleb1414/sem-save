@@ -2,18 +2,18 @@
   "COS212": {
     "name": "COS 212 - Data Structures",
     "topics": [
-      "Graph Basics: Terminology, representations (adjacency list vs matrix), paths, cycles, complete graphs, graph vs tree",
-      "Graph Traversals: Depth-First Search (DFS) recursive/iterative, Breadth-First Search (BFS), handling disconnected graphs",
-      "Unweighted Shortest Path: BFS relationship, naive algorithm, early termination, limitations for weighted graphs",
-      "Topological Sort: Definition, applicability to DAGs only, recursive (DFS-based) and iterative (Kahn's) approaches, cycle detection, applications",
-      "Weighted Shortest Paths: Dijkstra's algorithm (non-negative weights), Bellman-Ford style label correcting, Floyd-Warshall all-pairs, limitations with negative weights/cycles",
-      "Disjoint Sets and Union-Find: Array-based forest representation, find operation, union operation (simple and union-by-size), path compression, applications (maze generation, cycle detection)",
-      "Minimum Spanning Trees: Prim's algorithm (vertex-based), Kruskal's algorithm (edge-based with Union-Find), applications in network design",
-      "Connectivity in Undirected Graphs: Articulation points, biconnected components, finding articulation points using DFS (low/high values)",
-      "Connectivity in Directed Graphs: Weak vs strong connectivity, strongly connected components (SCC), Tarjan's algorithm, meta-graph/condensation graph",
-      "Greedy Algorithms: Huffman coding for data compression, entropy, optimal prefix codes, algorithm implementation",
-      "Dynamic Programming: Concept, overlapping subproblems, memoization, bottom-up/top-down approaches, Fibonacci example, general recurrence examples",
-      "Randomized Algorithms: Skip list structure, search/insert/delete algorithms, expected O(log n) time, probabilistic balancing"
+      "Graph Basics: Terminology, Representations, Paths, Complete Graph, Graph vs Tree",
+      "Graph Traversals: DFS, BFS, Handling Disconnected Graphs",
+      "Unweighted Shortest Path: Shortest Path Problem, Unweighted Graphs, Naive Algorithm, Relationship to BFS, Early Termination, Limitation for Weighted Graphs",
+      "Topological Sort: Definition, Applicability, Recursive, Iterative, Comparison, Application Example",
+      "Weighted Shortest Paths: Weighted Shortest Path Problem, Dijkstra's Algorithm, Limitation (Negative Weights), Label Correcting Algorithm, All-Pairs (Floyd-Warshall)",
+      "Disjoint Sets and Union-Find: Disjoint Set ADT, Array-Based Forest, Find Operation, Union Operation, Path Compression, Applications, Complexity",
+      "Minimum Spanning Trees: Spanning Tree, Minimum Spanning Tree (MST), Prim's Algorithm, Kruskal's Algorithm",
+      "Connectivity in Undirected Graphs (Biconnectivity): Graph Connectivity, Articulation Points (Cut Vertices), Blocks, Finding Articulation Points using DFS",
+      "Connectivity in Directed Graphs: Weak vs. Strong Connectivity, Strongly Connected Components (SCCs), Meta-graph (Condensation Graph), Tarjan's Algorithm for SCCs",
+      "Greedy Algorithms (Huffman Coding): Greedy Algorithms, Data Compression Motivation, Information & Entropy, Properties of Optimal Prefix Codes, Huffman Coding Algorithm",
+      "Dynamic Programming: Concept, Motivation (Excessive Recursion), Fibonacci Example, General Recurrence Example",
+      "Randomized Algorithms (Skip Lists): Randomized Algorithms, Problem with Ordinary Linked Lists, Skip List Structure, Mathematical Basis, Implementation, Search Algorithm, Insertion, Deletion, Efficiency"
     ],
     "exam_date": "2026-06-08",
     "completed": [
@@ -120,33 +120,19 @@
   "NMC": {
     "name": "NMC - Material Science",
     "topics": [
-      "Introduction to Materials",
-      "Five Families of Materials",
-      "Material Processes",
-      "Crystal Structures",
-      "Imperfections and Crystalline Defects",
-      "Diffusion in Solids",
-      "Mechanical Properties of Metals",
-      "Plastic Deformation, Strengthening and Recrystallisation",
-      "Phase Diagrams and Heat Treatment",
-      "Failure of Metals",
-      "Electrical Properties of Materials",
-      "Magnetic Properties of Materials"
+      "Introduction to Materials: Development of materials over time, Material properties, Structure of materials, Five families of materials, Metals, Ceramics & glasses, Polymers, Composites, Advanced materials, Processes, Process-property interaction, Design-limiting properties, Role of costs",
+      "Crystal Structures: Space lattice and unit cells, Principal metallic crystal structures, Coordination number, Atoms per unit cell, Relation between R and a, APF, Polymorphism / allotropy, Theoretical density calculation, Planar and linear atomic densities, Close-packed structures, Close-packed planes/directions",
+      "Imperfections and Crystalline Defects: Solidification process, Single crystals, Crystalline imperfections, Point defects, Vacancy concentration, Hume-Rothery rules, Solubility limit, Line defects (dislocations), Dislocation movement, Strengthening mechanisms, Grain boundaries, Grain size measurement, Macro defects",
+      "Diffusion in Solids: Solid-state diffusion, Applications, Concentration gradient, Activation energy, Steady-state diffusion (Fick's first law), Non-steady-state diffusion (Fick's second law), Error function solution, Diffusion coefficient D, Factors affecting D",
+      "Mechanical Properties of Metals: Stress and strain, Elastic deformation, Plastic deformation, Tensile test, Modulus of resilience, True stress and true strain, Hardness tests, Stiffness, ductility, toughness",
+      "Plastic Deformation, Strengthening and Recrystallisation: Slip mechanism, Slip systems, Work hardening, Deformation of single crystals, Deformation of polycrystals, Strengthening mechanisms, Cold work, Recovery, recrystallisation, grain growth, Recrystallisation temperature, Grain growth",
+      "Phase Diagrams and Heat Treatment: Phase diagrams, Lever rule, Microstructures, Fe-C phase diagram, Eutectoid reaction, Solubility of C, Heat treatments, TTT diagram, Non-equilibrium phases, Other alloy systems",
+      "Failure of Metals: Brittle vs ductile fracture, Toughness and impact testing, DBTT, Fracture toughness (K_IC), Fatigue failure, S-N curves, Goodman's rule, Miner's rule, Factors affecting fatigue life, Creep, Creep curve, Power law creep, Creep mechanisms, Creep rupture, Deformation mechanism maps",
+      "Electrical Properties of Materials: Conductors, semiconductors, insulators, Ohm's law, Resistivity (\u03c1) and conductivity (\u03c3), Factors affecting conductivity in metals, Temperature coefficient of resistivity, Energy band model, Intrinsic semiconductors, Temperature dependence, Extrinsic semiconductors, Carrier concentrations, Conductivity, Manufacture, Dielectric materials, Piezoelectric ceramics",
+      "Magnetic Properties of Materials: Types of magnetism, Ferromagnetic elements, Magnetic field strength H, Magnetic flux density B, Relative permeability \u03bc_r, Curie temperature, Magnetic domains, Hysteresis loop (B-H curve), Soft magnetic materials, Hard magnetic materials, Demagnetisation, Maximum energy product (BH_max)"
     ],
     "exam_date": "2026-06-09",
     "completed": [
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null,
-        "rating": 0
-      },
-      {
-        "completed": false,
-        "completed_date": null,
-        "last_reviewed": null,
-        "rating": 0
-      },
       {
         "completed": false,
         "completed_date": null,
@@ -236,18 +222,18 @@
     }
   },
   "EBN": {
-    "name": "EBN - Electrical Circuits",
+    "name": "EBN 111 - Electrical Circuits",
     "topics": [
-      "Basic Concepts",
-      "Basic Laws",
-      "Methods of Analysis",
-      "Circuit Theorems",
-      "Operational Amplifiers (Op Amps)",
-      "Capacitors and Inductors",
-      "First-Order Circuits",
-      "Second-Order Circuits",
-      "AC Circuits Part 2",
-      "Sinusoidal Steady-State Analysis"
+      "Basic Concepts: Systems of units, Charge and current, Voltage, Power and energy, Circuit elements, Applications, Problem solving",
+      "Basic Laws: Ohm's law, Nodes, branches, and loops, Kirchhoff's laws (KCL, KVL), Series resistors and voltage division, Parallel resistors and current division, Wye-Delta (Y-\u0394) transformations, Applications",
+      "Methods of Analysis: Nodal analysis, Mesh analysis, Nodal and mesh analysis by inspection, Nodal vs mesh analysis, Circuit analysis with PSpice, Applications",
+      "Circuit Theorems: Linearity property, Superposition, Source transformation, Th\u00e9venin's theorem, Norton's theorem, Derivations of Th\u00e9venin and Norton, Maximum power transfer, Verifying theorems with PSpice, Applications",
+      "Operational Amplifiers (Op Amps): Ideal op amp, Inverting amplifier, Non-inverting amplifier, Summing amplifier, Difference amplifier, Cascaded op amp circuits, Op amp analysis with PSpice, Applications",
+      "Capacitors and Inductors: Capacitors (series and parallel), Inductors (series and parallel), Applications",
+      "First-Order Circuits: Source-free RC circuit, Source-free RL circuit, Singularity functions, Step response of RC and RL circuits, First-order op amp circuits, Transient analysis with PSpice, Applications",
+      "Second-Order Circuits: Finding initial and final values, Source-free series RLC circuit, Source-free parallel RLC circuit, Step response of series and parallel RLC circuits, General second-order circuits, Second-order op amp circuits, PSpice analysis of RLC circuits, Duality, Applications",
+      "Sinusoids and Phasors: Sinusoids, Phasors, Phasor relationships for circuit elements (R, L, C), Impedance and admittance, Kirchhoff's laws in the frequency domain, Impedance combinations, Applications",
+      "Sinusoidal Steady-State Analysis: Nodal analysis (AC), Mesh analysis (AC), Superposition theorem (AC), Source transformation (AC), Th\u00e9venin and Norton equivalent circuits (AC), Applications"
     ],
     "exam_date": "2026-06-10",
     "completed": [
